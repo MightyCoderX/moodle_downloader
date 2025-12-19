@@ -1,0 +1,31 @@
+# Moodle Resource Downloader
+
+Download resources from moodle courses given a CSV file in the format
+
+```csv
+id,name
+32321,Name_to_save_the_resource_as
+32322,Name_to_save_the_resource_as
+```
+
+> [!NOTE]
+> Avoid spaces and extensions in resource names, since they
+> are going to be added by the script based on the resource's
+> file name.
+
+## Usage
+
+- Login into moodle
+- Open DevTools
+- Navigate to the page of the course whose resources you want to download
+- Paste contents of [./scrape\_resources.js](./scrape_resources.js)
+and press <kbd>Enter</kbd>
+- Copy console output without quotes and paste it into a file named `resources.csv`
+- Get auth cookie from previous requests in network tab (looks like `MoodleSession=random_string`)
+- Finally run
+
+   ```shell
+   ./moodle_downloader.sh MOODLE_COOKIE
+   ```
+
+   replacing `MOODLE_COOKIE` with the cookie you got in the previous step
