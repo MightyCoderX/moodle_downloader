@@ -15,7 +15,6 @@ fi
 
 RESOURCES_FILE=./resources.csv
 COOKIE=$1
-BASE_URL="https://elearning.unime.it/mod/resource/view.php?id="
 
 # get resource url from view_url
 get_resource_url() {
@@ -33,12 +32,20 @@ get_filename() {
 }
 
 lineno=0
+base_url=""
 while IFS=$'\n' read -r line; do
 	((lineno++))
-	((lineno == 1)) && continue # skip heading
+	if ((lineno == 1)); then
+		if [[ ! $line =~ ^https://.* ]]; then
+			echo >&2 "error: first line of resources file should be the base_url"
+			exit 1
+		fi
+		base_url="$line"
+		continue
+	fi
 	IFS=, read -r resource_id resource_name <<<"$line"
 
-	view_url=${BASE_URL}${resource_id}
+	view_url=${base_url}${resource_id}
 	resource_url=$(get_resource_url "$view_url")
 
 	filename=$(get_filename "$resource_url")

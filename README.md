@@ -3,7 +3,7 @@
 Download resources from Moodle courses given a CSV file in the format
 
 ```csv
-id,name
+https://MOODLE_DOMAIN.TLD/mod/resource/view.php?id=
 32321,Name_to_save_the_resource_as
 32322,Name_to_save_the_resource_as
 ```
@@ -20,8 +20,8 @@ id,name
 - Navigate to the page of the course whose resources you want to download
 - Paste contents of [./scrape\_resources.js](./scrape_resources.js)
 and press <kbd>Enter</kbd>
-- Copy console output without quotes and paste it into a file named `resources.csv`
-- Get auth cookie from previous requests in network tab (looks like `MoodleSession=random_string`)
+- Copy console output and paste it into a file named `resources.csv`
+- Copy value of `Cookie` header from previous requests in network tab
 - Finally run
 
    ```shell
