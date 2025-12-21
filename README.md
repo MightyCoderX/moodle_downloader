@@ -1,6 +1,6 @@
 # Moodle Resource Downloader
 
-Download resources from moodle courses given a CSV file in the format
+Download resources from Moodle courses given a CSV file in the format
 
 ```csv
 id,name
@@ -15,7 +15,7 @@ id,name
 
 ## Usage
 
-- Login into moodle
+- Login into Moodle
 - Open DevTools
 - Navigate to the page of the course whose resources you want to download
 - Paste contents of [./scrape\_resources.js](./scrape_resources.js)
